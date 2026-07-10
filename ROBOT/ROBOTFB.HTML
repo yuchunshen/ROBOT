@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>喬智創意機器人</title>
+    <style>
+        /* 基礎頁面設定（方法 B：圖案平鋪版） */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Microsoft JhengHei", Arial, sans-serif;
+            
+            /* 1. 設定背景圖片路徑 */
+            background-image: url('pattern.png'); 
+            
+            /* 2. 讓圖片在水平和垂直方向不斷重複拼貼 */
+            background-repeat: repeat; 
+            
+            /* 3. 控制單個小圖案的顯示大小 */
+            background-size: 80px auto; 
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        /* 頂部商標區塊（加入微幅白色霧面底色，避免背景干擾閱讀） */
+        .header-container {
+            display: flex;
+            align-items: center; /* 讓圖片與文字在水平線上完美置中對齊 */
+            justify-content: center;
+            margin-bottom: 60px;
+            gap: 20px;
+            background-color: rgba(255, 255, 255, 0.85); 
+            padding: 15px 35px;
+            border-radius: 50px; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05); 
+        }
+
+        /* 調整 Logo 大小與位置的區塊 */
+        .logo-img {
+            height: 70px;      /* 👈 調整大小：從原本的 100px 縮小到 70px */
+            width: auto;       /* 保持等比例縮放不變形 */
+            margin-top: 0px;   /* 👈 調整位置：若想微調圖片上下位置，可調整此數值（例如 -5px 會往上提） */
+        }
+
+        .brand-title {
+            font-size: 3.5rem;
+            font-weight: bold;
+            color: #000000;
+            text-shadow: 1px 1px 0px #ffffff;
+        }
+
+        /* 按鈕容器區塊 */
+        .button-container {
+            display: flex;
+            justify-content: center;
+            gap: 35px;
+            flex-wrap: wrap;
+            padding: 0 20px;
+            max-width: 1200px;
+        }
+
+        /* 按鈕超連結基礎樣式 */
+        .nav-button {
+            display: inline-block;
+            background-color: #1a6384; 
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 1.5rem;
+            padding: 25px 45px;
+            border-radius: 15px;
+            border: 2px solid #0b3d54; 
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15); 
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            cursor: pointer;
+            user-select: none;
+            min-width: 140px; 
+            text-align: center;
+        }
+
+        /* 互動效果 1 */
+        .nav-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            background-color: #227399; 
+            box-shadow: 0 12px 24px rgba(0,0,0,0.2);
+        }
+
+        /* 互動效果 2 */
+        .nav-button:active {
+            transform: translateY(2px) scale(0.98);
+            box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+        }
+
+        /* 手機版 RWD 調整 */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+                margin-bottom: 40px;
+                border-radius: 25px;
+                padding: 20px;
+            }
+            .brand-title {
+                font-size: 2.5rem;
+            }
+            .logo-img {
+                height: 60px; /* 手機版時稍微再縮小一點點 */
+            }
+            .button-container {
+                gap: 15px;
+            }
+            .nav-button {
+                padding: 18px 35px;
+                font-size: 1.2rem;
+                width: 80%; 
+                min-width: unset;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-container">
+        <img class="logo-img" src="logo.jpg" alt="喬智創意">
+        <div class="brand-title">喬智創意機器人</div>
+    </div>
+
+    <div class="button-container">
+        <a href="https://www.facebook.com/george20140119" class="nav-button">斗六&虎尾</a>
+        <a href="https://www.facebook.com/george20140119" class="nav-button">選手中心</a>
+        <a href="https://www.facebook.com/chiayigcrobot" class="nav-button">嘉義店</a>
+        <a href="https://www.facebook.com/Gcgcbot" class="nav-button">台南店</a>
+    </div>
+
+</body>
+</html>
